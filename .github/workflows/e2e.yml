@@ -1,0 +1,54 @@
+name: End-to-end tests
+
+# A real browser drives the website and API against the staging database and Paystack's test
+# mode, on every push and pull request. The values come from the repository's secrets
+# (Settings → Secrets and variables → Actions); the live database is never used.
+on:
+  pull_request:
+  push:
+    branches: [main, staging]
+
+# One run at a time: the tests share the staging database.
+concurrency:
+  group: e2e
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.STAGING_SUPABASE_SERVICE_ROLE_KEY }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.STAGING_SUPABASE_ANON_KEY }}
+      PAYSTACK_SECRET_KEY: ${{ secrets.PAYSTACK_TEST_SECRET_KEY }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      OWNER_EMAIL: ${{ secrets.STAGING_OWNER_EMAIL }}
+      OWNER_PASSWORD: ${{ secrets.STAGING_OWNER_PASSWORD }}
+      E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+      API_URL: http://localhost:3200
+      SITE_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: server
+      - run: npx playwright install --with-deps chromium
+      - name: Make sure the test logins exist
+        run: node scripts/e2e-accounts.mjs
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
