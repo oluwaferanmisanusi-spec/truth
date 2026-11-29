@@ -9,7 +9,19 @@ test("a guest books a time and pays with Paystack", async ({ page, request }) =>
   await expect(page.getByRole("timer")).toBeVisible();
   expect((await getHold(request, id)).screen).toBe("pay");
 
+  // Truth creates the payment with Paystack and sends the guest to its checkout.
   await startPaying(page);
+
+  // Paystack's checkout shows a "verify you are human" check to cloud machines such as
+  // GitHub's, so the paying itself runs only on a developer's computer. In CI the test
+  // stops here, having proved Truth started a real Paystack payment.
+  if (process.env.CI) {
+    test.info().annotations.push({
+      type: "skipped in CI",
+      description: "Paystack's bot check blocks GitHub's machines; paying runs locally",
+    });
+    return;
+  }
 
   // On a phone, Paystack first asks how to pay. Its test mode then lets us choose the
   // outcome; "Success" pays with a test card.

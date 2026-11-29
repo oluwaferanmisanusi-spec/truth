@@ -36,7 +36,7 @@ Payments run in Paystack's test mode, so no real money moves. All shop data is d
 
 **End-to-end** ([`e2e/`](e2e)): Playwright drives a real browser against the website, the API and a staging database on every push to `staging` and `main`.
 
-- A guest books a time and pays on Paystack's test checkout; going back frees the time at once.
+- A guest books a time and is sent to Paystack's checkout; going back frees the time at once. Run locally, the test also pays with a test card and checks the booking is confirmed (Paystack's bot check blocks GitHub's machines, so CI stops at the checkout).
 - A webhook without Paystack's signature is refused, and a signed "payment succeeded" message can't confirm a booking that was never paid.
 - Customers and barbers are turned away from the owner dashboard, on the website and when calling the API directly.
 - Each role's main screens: My bookings, the barber's day and week, the owner's bookings filter and stats.
