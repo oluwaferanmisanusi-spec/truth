@@ -1,10 +1,10 @@
 name: End-to-end tests
 
 # A real browser drives the website and API against the staging database and Paystack's test
-# mode, on every push and pull request. The values come from the repository's secrets
-# (Settings → Secrets and variables → Actions); the live database is never used.
+# mode, on every push to staging and main. The keys are secrets of the "staging" environment
+# (Settings → Environments → staging), which only those two branches may use; the live
+# database is never used.
 on:
-  pull_request:
   push:
     branches: [main, staging]
 
@@ -17,6 +17,7 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    environment: staging
     env:
       SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.STAGING_SUPABASE_SERVICE_ROLE_KEY }}
