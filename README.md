@@ -7,7 +7,7 @@ Customers book and pay for a haircut online; barbers see their schedule; the own
 
 **Live demo (test payments):** [truth-delta-eight.vercel.app](https://truth-delta-eight.vercel.app) · **Demo video:** [oluwaferanmi-sanusi.netlify.app/demo.html](https://oluwaferanmi-sanusi.netlify.app/demo.html)
 
-Payments run in Paystack's test mode, so no real money moves. All shop data is dummy data.
+Payments run in Paystack's test mode, so no real money moves. All shop data is dummy data. On the free email plan, emails are only sent to the developer's inbox, so you won't receive a booking confirmation.
 
 ## What it does
 
@@ -16,6 +16,13 @@ Payments run in Paystack's test mode, so no real money moves. All shop data is d
 | **Customers** (phone first) | Choose a service, barber and time; pay upfront with Paystack; cancel or reschedule; book as a guest or with an account |
 | **Barbers** (phone first) | See their day and week, record completed or no-show, block time off |
 | **Owner and managers** (desktop) | Manage bookings, services, barbers, opening hours and holidays; see revenue and no-show stats; invite managers (owner only) |
+
+## What I did
+
+- Turned a 102-screen Figma design into a responsive website, with phone screens for customers and barbers and desktop screens for the owner.
+- Turned the shop's rules (refunds, no-shows, holidays, time off) into checks in the database and the API.
+- Connected Paystack so payments still add up when they arrive late, refunds fail, or two people choose the same time.
+- Set up staging and live environments, automated tests and scheduled jobs, all on free plans.
 
 ## How the hard parts work
 
@@ -59,3 +66,7 @@ npm run dev          # website on http://localhost:3100
 npm run e2e:accounts # once: create the test logins
 npm run e2e          # end-to-end tests (starts both servers if needed)
 ```
+
+## About me
+
+I'm Oluwaferanmi Sanusi, a developer based in Nigeria. If you'd like to go through how any part of this works, I'm happy to talk: [oluwaferanmi-sanusi.netlify.app](https://oluwaferanmi-sanusi.netlify.app).
