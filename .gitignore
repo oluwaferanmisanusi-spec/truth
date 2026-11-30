@@ -46,3 +46,7 @@ next-env.d.ts
 # keep the env template
 !.env.local.example
 !server/.env.example
+
+# Claude Code local settings and Playwright MCP browser logs
+.claude/
+.playwright-mcp/
